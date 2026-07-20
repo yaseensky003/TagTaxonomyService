@@ -1,0 +1,43 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.btn:hover { background: #f0f0f0; }
+.btn-primary { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+.btn-primary:hover { background: #1557b0; }
+.btn-primary:disabled { background: #94bff7; border-color: #94bff7; cursor: not-allowed; }
+.btn-danger { color: #d32f2f; border-color: #d32f2f; }
+.btn-danger:hover { background: #d32f2f; color: #fff; }
+.btn-tag-values { color: #1a73e8; border-color: #1a73e8; }
+.btn-tag-values:hover { background: #1a73e8; color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.data-table th { background: #f8f9fa; text-align: left; padding: 12px 16px; font-size: 13px; color: #666; border-bottom: 2px solid #eee; }
+.data-table td { padding: 12px 16px; border-bottom: 1px solid #eee; font-size: 14px; }
+.data-table tr:hover { background: #f8f9fa; }
+.data-table .actions { white-space: nowrap; display: flex; gap: 6px; }

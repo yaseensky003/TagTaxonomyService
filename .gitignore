@@ -1,0 +1,20 @@
+# Build outputs
+backend/build/
+frontend/dist/
+frontend/.angular/
+
+# Dependencies
+frontend/node_modules/
+backend/.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

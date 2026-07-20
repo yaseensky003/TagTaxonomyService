@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-tag-values
+      author: tag-taxonomy
+      changes:
+        - createTable:
+            tableName: tag_values
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(500)
+              - column:
+                  name: tag_type_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parent_id
+                  type: uuid
+              - column:
+                  name: version
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: tag_values
+            baseColumnNames: tag_type_id
+            constraintName: fk_tag_values_tag_type
+            referencedTableName: tag_types
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            baseTableName: tag_values
+            baseColumnNames: parent_id
+            constraintName: fk_tag_values_parent
+            referencedTableName: tag_values
+            referencedColumnNames: id
+        - sql:
+            sql: CREATE UNIQUE INDEX uq_tag_values_type_name_lower ON tag_values (tag_type_id, LOWER(name));
